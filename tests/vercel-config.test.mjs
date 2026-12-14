@@ -24,10 +24,26 @@ const hasImmutableAssetsCacheHeader = (vercel.headers || []).some((entry) =>
   )
 );
 
+const hasCatchAllRewrite = (vercel.rewrites || []).some(
+  (rule) => rule?.source === "/(.*)" && rule?.destination === "/",
+);
+
+const cspHeader = (vercel.headers || [])
+  .flatMap((entry) => entry?.headers || [])
+  .find((header) => header?.key === "Content-Security-Policy");
+
 test("vercel config redirects www host to apex domain", () => {
   assert.equal(hasWwwRedirect, true);
 });
 
 test("vercel config sets immutable caching for hashed assets", () => {
   assert.equal(hasImmutableAssetsCacheHeader, true);
+});
+
+test("vercel config rewrites all routes to the decommissioned root screen", () => {
+  assert.equal(hasCatchAllRewrite, true);
+});
+
+test("vercel config enforces a strict CSP header", () => {
+  assert.match(cspHeader?.value || "", /default-src 'self'/);
 });

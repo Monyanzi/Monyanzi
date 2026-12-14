@@ -31,3 +31,6 @@ dist-ssr
 *.sw?
 node_modules
 tests/artifacts/
+
+# Local site backup archives (never commit or expose publicly)
+archive/

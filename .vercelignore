@@ -1,0 +1,9 @@
+# Exclude local backup archives, automation scripts, and test files from Vercel deploys
+archive/
+scripts/
+tests/
+.agent/
+.agents/
+scratch/
+deslop_plan.md
+DESIGN.md
