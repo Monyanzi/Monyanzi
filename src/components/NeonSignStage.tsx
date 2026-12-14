@@ -1,23 +1,23 @@
-import beBackSoonLandscape from "@/assets/decommission/be-back-soon-landscape.jpg";
-import beBackSoonPortrait from "@/assets/decommission/be-back-soon-portrait.jpg";
+import closedLandscape from "@/assets/decommission/closed-landscape.jpg";
+import closedPortrait from "@/assets/decommission/closed-portrait.jpg";
 
 /**
  * Full-viewport decommissioned screen inspired by GTA 6 loading screens:
  * a bespoke painterly-photographic coastal holiday scene with a handcrafted
- * wooden "BE BACK SOON" sign — art-directed separately for landscape & portrait
+ * wooden "CLOSED" sign — art-directed separately for landscape & portrait
  * viewports, with quiet cinema drift and nothing else on screen.
  */
 const NeonSignStage = () => {
   return (
-    <main className="stage" aria-label="Be Back Soon">
-      <h1 className="sr-only">Be Back Soon</h1>
+    <main className="stage" aria-label="Closed">
+      <h1 className="sr-only">Closed</h1>
 
       <div className="stage-frame">
         <picture className="stage-picture">
-          <source media="(max-aspect-ratio: 1/1)" srcSet={beBackSoonPortrait} />
+          <source media="(max-aspect-ratio: 1/1)" srcSet={closedPortrait} />
           <img
-            src={beBackSoonLandscape}
-            alt="Minimalistic weathered teak wooden beach sign reading Be Back Soon on a twilight coastal beach"
+            src={closedLandscape}
+            alt="Minimalistic weathered teak wooden beach sign with carved bone-ivory lettering reading Closed on a twilight coastal beach"
             width={1344}
             height={768}
             className="stage-img"
